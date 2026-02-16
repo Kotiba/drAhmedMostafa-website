@@ -1,0 +1,142 @@
+{
+    "siteName": "Dr. Ahmed Mostafa",
+    "siteDescription": "Professional medical care with Dr. Ahmed Mostafa. Expert healthcare services focused on your wellbeing.",
+    "nav": {
+        "home": "Home",
+        "about": "About",
+        "services": "Services",
+        "videos": "Videos",
+        "blog": "Blog",
+        "contact": "Contact",
+        "bookAppointment": "Book Appointment"
+    },
+    "hero": {
+        "title": "Your Health, Our Priority",
+        "subtitle": "Dr. Ahmed Mostafa",
+        "description": "Dr. Ahmed Mostafa is a consultant gastroenterologist and liver specialist, providing accurate diagnosis and evidence-based care for digestive and liver diseases, with a strong focus on patient-centred treatment and long-term health.",
+        "cta": "Book an Appointment",
+        "secondaryCta": "Learn More"
+    },
+    "about": {
+        "title": "About Dr. Ahmed Mostafa",
+        "subtitle": "Dedicated to Your Health",
+        "biography": "Dr. Ahmed Mostafa is a dedicated medical professional with years of experience in providing exceptional patient care.",
+        "philosophy": "My approach to medicine combines evidence-based treatment with genuine compassion for each patient.",
+        "experience": "Years of Experience",
+        "patients": "Patients Treated",
+        "certifications": "Certifications"
+    },
+    "services": {
+        "title": "Our Services",
+        "subtitle": "Comprehensive Medical Care",
+        "description": "We offer a wide range of medical services to meet your healthcare needs.",
+        "items": [
+            {
+                "title": "Weight Loss & Gastric Balloon",
+                "description": "Weight loss using the smart gastric capsule without anaesthesia, and endoscopic gastric balloon insertion."
+            },
+            {
+                "title": "Stomach Ulcers & H. Pylori",
+                "description": "Diagnosis and treatment of stomach ulcers and Helicobacter pylori infection."
+            },
+            {
+                "title": "Acid Reflux (GERD)",
+                "description": "Treatment of acute and chronic gastro-oesophageal reflux disease using the latest therapeutic approaches."
+            },
+            {
+                "title": "Colon Diseases",
+                "description": "Diagnosis and treatment of colon diseases and polyps using advanced colonoscopy techniques."
+            },
+            {
+                "title": "Liver Diseases",
+                "description": "Diagnosis and treatment of fatty liver, viral hepatitis (A, B, C), autoimmune hepatitis, liver cirrhosis, liver tumours, and liver function disorders."
+            },
+            {
+                "title": "Gallbladder & Bile Ducts",
+                "description": "Diagnosis and treatment of acute and chronic cholecystitis, bile duct inflammation, gallstones and their complications."
+            },
+            {
+                "title": "Pancreatitis",
+                "description": "Diagnosis, treatment, and follow-up of acute and chronic pancreatitis."
+            },
+            {
+                "title": "GI Endoscopy",
+                "description": "Gastroscopy, colonoscopy, ERCP, EMR/ESD resection techniques, third-space endoscopy, and POEM procedure."
+            }
+        ]
+    },
+    "videos": {
+        "title": "Educational Videos",
+        "subtitle": "Learn More About Your Health",
+        "description": "Watch informative videos about health topics and medical advice."
+    },
+    "blog": {
+        "title": "Health Articles",
+        "subtitle": "Medical Insights & Updates",
+        "readMore": "Read More",
+        "by": "By"
+    },
+    "contact": {
+        "title": "Contact Us",
+        "subtitle": "Get in Touch",
+        "address": "Address",
+        "phone": "Phone",
+        "email": "Email",
+        "hours": "Working Hours",
+        "whatsappCta": "Chat on WhatsApp"
+    },
+    "appointment": {
+        "title": "Book an Appointment",
+        "subtitle": "Schedule Your Visit",
+        "form": {
+            "name": "Full Name",
+            "phone": "Phone Number",
+            "date": "Preferred Date",
+            "message": "Message (Optional)",
+            "submit": "Send via WhatsApp"
+        },
+        "success": "Your appointment request has been sent!"
+    },
+    "testimonials": {
+        "title": "What Our Patients Say",
+        "subtitle": "Trusted by Thousands",
+        "items": [
+            {
+                "text": "Dr. Ahmed is incredibly knowledgeable and caring. He explained everything clearly and made me feel at ease throughout the entire process.",
+                "platform": "google"
+            },
+            {
+                "text": "After years of digestive issues, I finally found the right doctor. His diagnosis was spot on and the treatment plan worked perfectly.",
+                "platform": "google"
+            },
+            {
+                "text": "Professional, compassionate, and thorough. Dr. Mostafa took the time to listen and provided excellent care. Highly recommended!",
+                "platform": "facebook"
+            },
+            {
+                "text": "The gastric balloon procedure was smooth and painless. Dr. Ahmed guided me every step of the way. I've already lost 15 kg!",
+                "platform": "google"
+            },
+            {
+                "text": "Best gastroenterologist I've ever visited. The clinic is modern and the staff is very friendly. Five stars all the way.",
+                "platform": "facebook"
+            },
+            {
+                "text": "Dr. Ahmed's expertise in liver diseases is remarkable. He diagnosed my condition quickly and the treatment has been very effective.",
+                "platform": "google"
+            }
+        ]
+    },
+    "footer": {
+        "quickLinks": "Quick Links",
+        "contactInfo": "Contact Info",
+        "followUs": "Follow Us",
+        "rights": "All rights reserved."
+    },
+    "common": {
+        "learnMore": "Learn More",
+        "viewAll": "View All",
+        "back": "Back",
+        "loading": "Loading..."
+    }
+}

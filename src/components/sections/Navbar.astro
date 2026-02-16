@@ -1,148 +1,149 @@
 ---
-import Downloads from "@megaMenu/Downloads.astro";
-import Support from "@megaMenu/Support.astro";
-import Platform from "@megaMenu/Platform.astro";
-import Features from "@megaMenu/Features.astro";
-import Button from "@ui/Button.astro";
-import { navigationLinks } from "@utils/navigation";
+import {
+  type Language,
+  getTranslations,
+  getAlternateUrl,
+  languages,
+} from "@i18n/index";
+import LanguageSwitcher from "@components/ui/LanguageSwitcher.astro";
+import LogoEn from "@components/ui/LogoEn.astro";
+import LogoAr from "@components/ui/LogoAr.astro";
 
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 const currentPath = Astro.url.pathname;
 
-// Call-to-action configuration for the primary button
-const primaryCTA = { text: "Try Free", href: "https://github.com/mearashadowfax/DataNova" };
+const navLinks = [
+  { href: `/${lang}`, label: t.nav.home },
+  { href: `/${lang}/about`, label: t.nav.about },
+  { href: `/${lang}/services`, label: t.nav.services },
+  { href: `/${lang}/videos`, label: t.nav.videos },
+  { href: `/${lang}/blog`, label: t.nav.blog },
+  { href: `/${lang}/contact`, label: t.nav.contact },
+];
+
+const isActive = (href: string) => {
+  if (href === `/${lang}`) {
+    return currentPath === `/${lang}` || currentPath === `/${lang}/`;
+  }
+  return currentPath.startsWith(href);
+};
 ---
 
-<header
-  class="fixed start-1/2 top-5 z-50 mx-auto flex w-full max-w-sm -translate-x-1/2 transform flex-wrap rounded-2xl border-b border-slate-100 bg-white bg-linear-to-t/oklch from-teal-100 via-transparent to-white p-4 shadow-xs sm:max-w-xl md:max-w-4xl md:flex-nowrap md:justify-start lg:max-w-5xl xl:max-w-6xl xl:shadow-none xl:ring-teal-950/5 2xl:max-w-[81rem] 2xl:via-0%"
->
-  <nav
-    class="relative mx-auto w-full px-4 py-2 sm:px-6 lg:px-8 xl:flex xl:max-w-7xl xl:items-center xl:justify-between xl:gap-3 2xl:max-w-[85rem]"
-  >
-    <div class="flex items-center justify-between gap-x-1">
-      <a
-        class="dm-sans flex-none text-2xl font-light text-slate-400 focus:opacity-80 focus:outline-hidden"
-        href="/"
-        aria-label="DataNova Logo"
-        translate="no"
-        ><span class="font-semibold text-teal-700">Data</span>Nova</a
-      >
-
-      <button
-        type="button"
-        class="hs-collapse-toggle relative flex size-9 items-center justify-center rounded-lg border border-slate-200 text-[12px] font-medium text-slate-800 hover:bg-slate-100 focus:bg-slate-100 focus:outline-hidden xl:hidden"
-        id="hs-header-base-collapse"
-        aria-expanded="false"
-        aria-controls="hs-header-base"
-        aria-label="Toggle navigation"
-        data-hs-collapse="#hs-header-base"
-      >
-        <svg
-          class="size-4 hs-collapse-open:hidden"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          ><line x1="3" x2="21" y1="6" y2="6"></line><line
-            x1="3"
-            x2="21"
-            y1="12"
-            y2="12"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg
-        >
-        <svg
-          class="hidden size-4 shrink-0 hs-collapse-open:block"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          ><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg
-        >
-        <span class="sr-only">Toggle navigation</span>
-      </button>
-    </div>
-
-    <div
-      id="hs-header-base"
-      class="hs-collapse hidden grow basis-full overflow-hidden transition-all duration-300 xl:ml-12 xl:block 2xl:ml-20"
-      aria-labelledby="hs-header-base-collapse"
+<!-- Navbar wrapper with consistent padding pattern -->
+<div class="fixed top-5 right-0 left-0 z-50 px-8 sm:px-10 lg:px-8 xl:px-0">
+  <div class="mx-auto max-w-6xl">
+    <header
+      class="flex w-full rounded-full border border-slate-200 bg-white/95 p-4 shadow-sm backdrop-blur-sm"
     >
-      <div
-        class="max-h-[75vh] overflow-hidden overflow-y-auto [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-track]:bg-slate-100 [&::-webkit-scrollbar]:w-2"
-      >
-        <div
-          class="flex flex-col gap-0.5 py-2 xl:flex-row xl:items-center xl:gap-1 xl:py-0"
-        >
-          <div class="grow">
-            <div
-              class="flex flex-col gap-0.5 xl:flex-row xl:items-center xl:justify-evenly xl:gap-1"
-            >
-              <a
-                href="/"
-                class={`flex items-center rounded-lg p-2 font-medium text-slate-800 hover:bg-slate-100 focus:bg-slate-100 focus:outline-hidden ${
-                  currentPath === "/" ? "underline underline-offset-4" : ""
-                }`}
-                aria-current={currentPath === "/" ? "page" : undefined}
-              >
-                Home
-              </a>
+      <nav class="relative mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <div class="flex h-14 items-center justify-between">
+          <!-- Logo -->
+          <a href={`/${lang}`} class="text-primary-700 flex items-center gap-2">
+            {
+              lang === "en" ? (
+                <LogoEn class="h-12 w-auto" />
+              ) : (
+                <LogoAr class="h-12 w-auto" />
+              )
+            }
+          </a>
 
-              <Features />
-
-              <Platform />
-
-              <Downloads />
-
-              <Support />
-
-              {
-                navigationLinks.map((link) => (
-                  <a
-                    href={link.href}
-                    class={`flex items-center rounded-lg p-2 font-medium text-slate-800 hover:bg-slate-100 focus:bg-slate-100 focus:outline-hidden ${
-                      currentPath === link.href
-                        ? "underline underline-offset-4"
-                        : ""
-                    }`}
-                    aria-current={
-                      currentPath === link.href ? "page" : undefined
-                    }
-                  >
-                    {link.label}
-                  </a>
-                ))
-              }
-            </div>
+          <!-- Desktop Navigation -->
+          <div class="hidden lg:flex lg:items-center lg:gap-1">
+            {
+              navLinks.map((link) => (
+                <a
+                  href={link.href}
+                  class={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                    isActive(link.href)
+                      ? "bg-primary-50 text-primary-700"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  }`}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
           </div>
 
-          <div
-            class="mt-5 flex flex-wrap items-center gap-x-1.5 xl:ml-6 xl:mt-0"
-          >
-            <Button
-              href={primaryCTA.href}
-              variant="primary"
-              target="_blank"
-              className="inline-flex text-nowrap border-none py-2!"
-              >{primaryCTA.text}</Button
+          <!-- Right Side: Language + CTA -->
+          <div class="flex items-center gap-3">
+            <LanguageSwitcher lang={lang} />
+
+            <a
+              href={`/${lang}/book`}
+              class="btn-primary hidden text-sm sm:inline-flex"
             >
+              {t.nav.bookAppointment}
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button
+              type="button"
+              class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+              aria-label="Toggle menu"
+              data-hs-collapse="#mobile-nav"
+            >
+              <svg
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
           </div>
         </div>
-      </div>
-    </div>
-  </nav>
-</header>
+
+        <!-- Mobile Navigation -->
+        <div
+          id="mobile-nav"
+          class="hidden border-t border-slate-100 py-4 lg:hidden"
+        >
+          <div class="flex flex-col gap-1">
+            {
+              navLinks.map((link) => (
+                <a
+                  href={link.href}
+                  class={`rounded-lg px-4 py-3 font-medium transition-colors ${
+                    isActive(link.href)
+                      ? "bg-primary-50 text-primary-700"
+                      : "text-slate-600 hover:bg-slate-50"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
+            <a href={`/${lang}/book`} class="btn-primary mt-2 text-center">
+              {t.nav.bookAppointment}
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+  </div>
+</div>
 
 <script>
-  document.addEventListener("astro:page-load", async () => {
-    const preline = await import("preline/preline.js");
-    preline.HSStaticMethods.autoInit();
+  // Simple mobile nav toggle
+  document.addEventListener("astro:page-load", () => {
+    const toggleBtn = document.querySelector("[data-hs-collapse]");
+    const mobileNav = document.getElementById("mobile-nav");
+
+    toggleBtn?.addEventListener("click", () => {
+      mobileNav?.classList.toggle("hidden");
+    });
   });
 </script>

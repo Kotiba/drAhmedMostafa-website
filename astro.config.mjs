@@ -1,33 +1,36 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
-import vercel from "@astrojs/vercel";
+import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import markdoc from "@astrojs/markdoc";
-import keystatic from "@keystatic/astro";
-import db from "@astrojs/db";
-import svelte from "@astrojs/svelte";
 
 // https://astro.build/config
 export default defineConfig({
-  // The `site` property specifies the base URL for your site.
-  // Be sure to update this to your own domain (e.g., "https://yourdomain.com") before deploying.
-  site: "https://data-nova.vercel.app",
+  // Dr. Ahmed Mostafa Medical Website
+  site: "https://drahmedmostafa.com",
   prefetch: true,
   trailingSlash: "never",
-  experimental: {
-    clientPrerender: true,
+
+  // i18n configuration for Arabic and English
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "ar"],
+    routing: {
+      prefixDefaultLocale: true,
+    },
   },
+
   integrations: [
     react(),
     markdoc(),
-    ...(process.env.SKIP_KEYSTATIC ? [] : [keystatic()]),
-    db(),
-    svelte(),
   ],
+
   vite: {
     plugins: [tailwindcss()],
   },
-  output: "server",
-  adapter: vercel(),
+
+  // Static output for Cloudflare Pages
+  output: "static",
+  adapter: cloudflare(),
 });

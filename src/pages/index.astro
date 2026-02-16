@@ -1,24 +1,9 @@
 ---
-export const prerender = true;
-import BaseLayout from "@layout/BaseLayout.astro";
-import Hero from "@sections/HeroSection.astro";
-import FeatureShowcase from "@sections/FeatureShowcase.astro";
-// import FeatureBento from "@sections/FeatureBento.astro";
-import FeatureAnimated from "@sections/FeatureAnimated.astro";
-import FeatureGrid from "@sections/FeatureGrid.astro";
-import CTA from "@sections/CTA.astro";
+// Root redirect - sends users to their preferred language
+const defaultLocale = "en";
+const acceptLanguage = Astro.request.headers.get("accept-language") || "";
+const preferArabic = acceptLanguage.toLowerCase().includes("ar");
+const targetLocale = preferArabic ? "ar" : defaultLocale;
+
+return Astro.redirect(`/${targetLocale}`, 302);
 ---
-
-<BaseLayout>
-  <Hero />
-
-  <FeatureShowcase />
-
-  {/* <FeatureBento /> */}
-
-  <FeatureAnimated />
-
-  <FeatureGrid />
-
-  <CTA />
-</BaseLayout>

@@ -1,0 +1,80 @@
+---
+import { type Language, getTranslations } from "@i18n/index";
+
+interface Props {
+    lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+
+const stats = [
+    { value: "15+", label: t.about.experience, icon: "calendar" },
+    { value: "10K+", label: t.about.patients, icon: "users" },
+    { value: "5+", label: t.about.certifications, icon: "badge" },
+];
+---
+
+<section class="section-padding bg-white">
+    <div class="mx-auto max-w-6xl">
+        <div class="grid gap-8 md:grid-cols-3">
+            {
+                stats.map((stat) => (
+                    <div class="rounded-2xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-8 text-center transition-shadow hover:shadow-lg">
+                        <div class="bg-primary-100 text-primary-600 mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full">
+                            {stat.icon === "calendar" && (
+                                <svg
+                                    class="h-7 w-7"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                    />
+                                </svg>
+                            )}
+                            {stat.icon === "users" && (
+                                <svg
+                                    class="h-7 w-7"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                                    />
+                                </svg>
+                            )}
+                            {stat.icon === "badge" && (
+                                <svg
+                                    class="h-7 w-7"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+                                    />
+                                </svg>
+                            )}
+                        </div>
+                        <p class="text-primary-600 mb-2 text-4xl font-bold">
+                            {stat.value}
+                        </p>
+                        <p class="font-medium text-slate-600">{stat.label}</p>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>

@@ -1,68 +1,74 @@
 ---
-import Navbar from "@sections/Navbar.astro";
-import Footer from "@sections/Footer.astro";
+import Navbar from "@components/sections/Navbar.astro";
+import Footer from "@components/sections/Footer.astro";
 import { ClientRouter } from "astro:transitions";
 import { SEO, type Props as SEOProps } from "astro-seo";
 import { Schema } from "astro-seo-schema";
 import type { WithContext, Thing } from "schema-dts";
 import { AstroFont } from "astro-font";
+import {
+  getLangFromUrl,
+  getDirection,
+  getTranslations,
+  type Language,
+} from "@i18n/index";
 import "@styles/global.css";
 
 interface Props {
-  seo?: SEOProps; // Optional SEO properties to customize meta tags
-  schema?: WithContext<Thing>; // Optional schema.org properties for structured data
+  seo?: SEOProps;
+  schema?: WithContext<Thing>;
+  lang?: Language;
 }
 
-// Extract `seo` and `schema` from properties or define defaults
-const { seo, schema } = Astro.props;
-const socialImage = `${Astro.site}social.png`; // Path to the default social sharing image
+const url = Astro.url;
+const lang = Astro.props.lang ?? getLangFromUrl(url);
+const dir = getDirection(lang);
+const t = getTranslations(lang);
 
-// Define default JSON-LD Schema.org data if no schema is passed
+const { seo, schema } = Astro.props;
+const socialImage = `${Astro.site}social.png`;
+
+// Default Schema.org data for Dr. Ahmed Mostafa
 const defaultSchema: WithContext<Thing> = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  inLanguage: "en-US",
   "@id": Astro.url.href,
   url: Astro.url.href,
-  name: "DataNova",
-  description:
-    "Unlock powerful data insights with DataNova's advanced analytics suite for Excel. Visualize, analyze, and make data-driven decisions in minutes with seamless Excel integration, AI-powered analysis, and predictive forecasting models.",
+  name: t.siteName,
+  description: t.siteDescription,
+  inLanguage: lang === "ar" ? "ar-EG" : "en-US",
   isPartOf: {
     "@type": "WebSite",
     url: `${Astro.site}`,
-    name: "DataNova",
-    description:
-      "DataNova Analytics Inc. provides advanced analytics for Excel to help businesses unlock actionable insights quickly with no coding required.",
+    name: t.siteName,
+    description: t.siteDescription,
   },
 };
 ---
 
-<html lang="en" class="scroll-pt-32">
+<html lang={lang} dir={dir} class="scroll-pt-24">
   <head>
-    {/* SEO Meta Tags */}
     <SEO
       charset="utf-8"
-      title={seo?.title ?? "DataNova"}
-      description={seo?.description ??
-        "Unlock powerful data insights with DataNova's advanced analytics suite for Excel. Visualize, analyze, and make data-driven decisions in minutes with seamless Excel integration, AI-powered analysis, and predictive forecasting models."}
+      title={seo?.title ?? t.siteName}
+      description={seo?.description ?? t.siteDescription}
       openGraph={{
         basic: {
-          title: "DataNova - Unlock Insights from Your Excel Data",
+          title: seo?.title ?? t.siteName,
           type: "website",
           image: socialImage,
         },
         optional: {
-          description:
-            "Transform your Excel workspace with DataNova's powerful analytics suite. Get insights, predictive models, and visualizations in minutes with no coding required.",
+          description: seo?.description ?? t.siteDescription,
+          locale: lang === "ar" ? "ar_EG" : "en_US",
         },
       }}
       twitter={{
         card: "summary_large_image",
-        title: "DataNova - Unlock Insights from Your Excel Data",
-        description:
-          "Transform your Excel workspace with DataNova's powerful analytics suite. Visualize and analyze data quickly with no coding required.",
+        title: seo?.title ?? t.siteName,
+        description: seo?.description ?? t.siteDescription,
         image: socialImage,
-        imageAlt: "DataNova Logo.",
+        imageAlt: `${t.siteName} Logo`,
       }}
       extend={{
         link: [
@@ -71,60 +77,61 @@ const defaultSchema: WithContext<Thing> = {
           { rel: "manifest", href: "/manifest.webmanifest" },
         ],
         meta: [
-          { name: "viewport", content: "width=device-width" },
+          { name: "viewport", content: "width=device-width, initial-scale=1" },
           { name: "generator", content: `${Astro.generator}` },
+          { name: "theme-color", content: "#1e40af" },
         ],
       }}
     />
-    {/* Schema.org JSON-LD */}
-    <Schema item={schema ?? defaultSchema} />
 
-    {/* Client-Side Router for page transitions */}
+    <Schema item={schema ?? defaultSchema} />
     <ClientRouter />
 
-    {/* Font Definitions */}
     <AstroFont
-    config={[
-      {
-        src: [],
-        name: "DM Sans",
-        googleFontsURL: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap",
-        preload: true,
-        display: "swap",
-        selector: "h1, h2, h3, h4",
-        fallback: "sans-serif",
-      },
-      {
-        src: [],
-        name: "Work Sans",
-        googleFontsURL: "https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap",
-        preload: true,
-        display: "swap",
-        selector: "body",
-        fallback: "sans-serif",
-      },
-    ]}
-  />
+      config={[
+        {
+          src: [],
+          name: "Inter",
+          googleFontsURL:
+            "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+          preload: true,
+          display: "swap",
+          selector: "body",
+          fallback: "sans-serif",
+        },
+        {
+          src: [],
+          name: "Cairo",
+          googleFontsURL:
+            "https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap",
+          preload: true,
+          display: "swap",
+          selector: "[dir='rtl'] body",
+          fallback: "sans-serif",
+        },
+      ]}
+    />
 
-   {/* Remove duplicate font links during transitions */}
-   <script>
-    import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
-    document.addEventListener("astro:before-swap", (e) =>
-      [
-        ...(e as TransitionBeforeSwapEvent).newDocument.head.querySelectorAll(
-          'link[as="font"]',
-        ),
-      ].forEach((link) => link.remove()),
-    );
-  </script>
+    <script>
+      import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
+      document.addEventListener("astro:before-swap", (e) =>
+        [
+          ...(e as TransitionBeforeSwapEvent).newDocument.head.querySelectorAll(
+            'link[as="font"]',
+          ),
+        ].forEach((link) => link.remove()),
+      );
+    </script>
   </head>
-  <body class="bg-off-white selection:bg-teal-400 selection:text-slate-700">
-    <Navbar />
+  <body
+    class="bg-off-white selection:bg-primary-200 selection:text-primary-900"
+  >
+    <Navbar lang={lang} />
 
     <main>
       <slot />
     </main>
 
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

@@ -1,12 +1,23 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"],
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "dist"
+  ],
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
       "@/*": [
         "src/*"
+      ],
+      "@i18n/*": [
+        "src/i18n/*"
+      ],
+      "@components/*": [
+        "src/components/*"
       ],
       "@common/*": [
         "src/components/common/*"
@@ -31,6 +42,9 @@
       ],
       "@utils/*": [
         "src/utils/*"
+      ],
+      "@content/*": [
+        "src/content/*"
       ]
     },
     "jsx": "react-jsx",

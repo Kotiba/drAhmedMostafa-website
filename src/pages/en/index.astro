@@ -1,0 +1,25 @@
+---
+import BaseLayout from "@layout/BaseLayout.astro";
+import HeroSection from "@components/sections/HeroSection.astro";
+import ServicesOverview from "@components/sections/ServicesOverview.astro";
+import TrustIndicators from "@components/sections/TrustIndicators.astro";
+import Testimonials from "@components/sections/Testimonials.astro";
+import CTASection from "@components/sections/CTASection.astro";
+import { getTranslations } from "@i18n/index";
+
+const lang = "en";
+const t = getTranslations(lang);
+
+const seo = {
+    title: `${t.siteName} | ${t.hero.title}`,
+    description: t.siteDescription,
+};
+---
+
+<BaseLayout seo={seo} lang={lang}>
+    <HeroSection lang={lang} />
+    <TrustIndicators lang={lang} />
+    <ServicesOverview lang={lang} />
+    <Testimonials lang={lang} />
+    <CTASection lang={lang} />
+</BaseLayout>

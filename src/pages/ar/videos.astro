@@ -1,0 +1,132 @@
+---
+import BaseLayout from "@layout/BaseLayout.astro";
+import { getTranslations } from "@i18n/index";
+
+const lang = "ar";
+const t = getTranslations(lang);
+
+const seo = {
+    title: `${t.videos.title} | ${t.siteName}`,
+    description: t.videos.description,
+};
+
+// Placeholder videos - replace with actual YouTube video IDs
+const videos = [
+    {
+        id: "dQw4w9WgXcQ",
+        title: "فهم مرض السكري: ما تحتاج معرفته",
+        description: "تعرف على إدارة مرض السكري ونصائح الوقاية من د. أحمد.",
+    },
+    {
+        id: "dQw4w9WgXcQ",
+        title: "صحة القلب: نصائح للحفاظ على قلب سليم",
+        description: "نصائح أساسية للحفاظ على صحة القلب والأوعية الدموية.",
+    },
+    {
+        id: "dQw4w9WgXcQ",
+        title: "أهمية الفحوصات الدورية",
+        description: "لماذا الرعاية الوقائية ضرورية لصحتك على المدى الطويل.",
+    },
+    {
+        id: "dQw4w9WgXcQ",
+        title: "إدارة التوتر وتأثيراته على الصحة",
+        description: "استراتيجيات عملية لتقليل التوتر وتحسين الصحة العامة.",
+    },
+];
+---
+
+<BaseLayout seo={seo} lang={lang}>
+    <section class="gradient-hero section-padding">
+        <div class="mx-auto max-w-6xl">
+            <div class="mb-16 text-center">
+                <p class="text-secondary-600 mb-4 font-medium">
+                    {t.videos.subtitle}
+                </p>
+                <h1 class="mb-6 text-4xl font-bold text-slate-900 sm:text-5xl">
+                    {t.videos.title}
+                </h1>
+                <p class="mx-auto max-w-2xl text-lg text-slate-600">
+                    {t.videos.description}
+                </p>
+            </div>
+
+            <div class="grid gap-8 md:grid-cols-2">
+                {
+                    videos.map((video) => (
+                        <div class="card card-hover overflow-hidden">
+                            <div class="group relative mb-4 aspect-video rounded-lg bg-slate-200">
+                                <div
+                                    class="absolute inset-0 flex cursor-pointer items-center justify-center bg-slate-900/10 transition-colors hover:bg-slate-900/20"
+                                    data-video-id={video.id}
+                                >
+                                    <div class="bg-primary-600 flex h-16 w-16 items-center justify-center rounded-full text-white shadow-lg transition-transform group-hover:scale-110">
+                                        <svg
+                                            class="mr-1 h-8 w-8"
+                                            fill="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <img
+                                    src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+                                    alt={video.title}
+                                    class="h-full w-full rounded-lg object-cover"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <h2 class="mb-2 text-lg font-semibold text-slate-900">
+                                {video.title}
+                            </h2>
+                            <p class="text-sm text-slate-600">
+                                {video.description}
+                            </p>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-slate-50">
+        <div class="mx-auto max-w-4xl text-center">
+            <h2 class="mb-6 text-3xl font-bold text-slate-900">
+                اشترك للحصول على المزيد من النصائح الصحية
+            </h2>
+            <p class="mb-8 text-slate-600">
+                تابع قناتنا على يوتيوب للحصول على أحدث المعلومات الصحية والنصائح
+                الطبية.
+            </p>
+            <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg bg-red-600 px-8 py-4 text-lg font-medium text-white transition-colors hover:bg-red-700"
+            >
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                    ></path>
+                </svg>
+                اشترك في يوتيوب
+            </a>
+        </div>
+    </section>
+</BaseLayout>
+
+<script>
+    document.querySelectorAll("[data-video-id]").forEach((el) => {
+        el.addEventListener("click", () => {
+            const videoId = el.getAttribute("data-video-id");
+            const iframe = document.createElement("iframe");
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            iframe.className = "absolute inset-0 w-full h-full rounded-lg";
+            iframe.allow =
+                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
+            el.parentElement?.querySelector("img")?.remove();
+            el.replaceWith(iframe);
+        });
+    });
+</script>

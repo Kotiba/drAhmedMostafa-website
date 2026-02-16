@@ -1,18 +1,91 @@
 ---
-import AnnouncementBanner from "@common/AnnouncementBanner.astro";
-import HeroContent from "@common/HeroContent.astro";
-import HeroVideo from "@common/HeroVideo.astro";
+import { type Language, getTranslations } from "@i18n/index";
+import { Image } from "astro:assets";
+import doctorImage from "@images/Doctor Ahmed Mostafa.png";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
-<section class="bg-linear-to-b/oklch from-teal-200 via-transparent to-white">
-  <div class="mx-auto max-w-[85rem] space-y-8 px-4 pb-12 pt-48 sm:px-6 lg:px-8">
-    {/* Announcement Banner */}
-    <AnnouncementBanner />
+<section class="gradient-hero relative overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 opacity-20">
+    <!-- Top-left blue -->
+    <div
+      class="bg-primary-400 absolute top-20 left-10 h-96 w-96 rounded-full blur-3xl"
+    >
+    </div>
+    <!-- Bottom-right green -->
+    <div
+      class="bg-secondary-200 absolute right-10 bottom-20 h-96 w-96 rounded-full blur-3xl"
+    >
+    </div>
+    <!-- Bottom-left green -->
+    <div
+      class="bg-secondary-200 absolute bottom-20 left-10 h-96 w-96 rounded-full blur-3xl"
+    >
+    </div>
+  </div>
 
-    {/* Hero Content */}
-    <HeroContent />
+  <div
+    class="relative mx-auto max-w-6xl px-4 pt-28 pb-20 sm:px-6 lg:px-8 lg:pt-36 lg:pb-32"
+  >
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <!-- Content -->
+      <div class="text-center lg:text-start">
+        <p class="text-secondary-600 animate-fade-in mb-4 font-medium">
+          {t.hero.subtitle}
+        </p>
 
-    {/* Hero Visual */}
-    <HeroVideo />
+        <h1
+          class="animate-slide-up mb-6 text-3xl leading-tight font-bold text-slate-900 sm:text-4xl lg:text-5xl"
+        >
+          {t.hero.title}
+        </h1>
+
+        <p class="mx-auto mb-8 max-w-xl text-lg text-slate-600 lg:mx-0">
+          {t.hero.description}
+        </p>
+
+        <div
+          class="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start"
+        >
+          <a href={`/${lang}/book`} class="btn-primary px-6 py-3">
+            <svg
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              ></path>
+            </svg>
+            {t.hero.cta}
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Image - Doctor Photo -->
+      <div class="relative hidden lg:block">
+        <Image
+          src={doctorImage}
+          alt="Dr. Ahmed Mostafa - Professional Medical Doctor"
+          class="aspect-square w-full rounded-3xl object-cover"
+          widths={[400, 600, 800]}
+          sizes="(max-width: 1024px) 0px, 400px"
+          quality={100}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
   </div>
 </section>

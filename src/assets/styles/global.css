@@ -1,19 +1,45 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Inter:wght@100..900&display=swap");
 @import "tailwindcss";
 @import "preline/variants.css";
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
 @theme {
-  /* https://tailwindcss.com/docs/colors#customizing-your-colors */
+  /* Medical Color Palette - Blue (Trust) & Green (Health) */
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-black: #000;
   --color-white: #fff;
-  --color-off-white: oklch(0.997 0 0);
+  --color-off-white: oklch(0.99 0 0);
 
+  /* Primary - Medical Blue (Trust, Professionalism) */
+  --color-primary-50: oklch(0.97 0.015 240);
+  --color-primary-100: oklch(0.94 0.03 240);
+  --color-primary-200: oklch(0.88 0.06 240);
+  --color-primary-300: oklch(0.78 0.1 240);
+  --color-primary-400: oklch(0.65 0.14 240);
+  --color-primary-500: oklch(0.55 0.17 240);
+  --color-primary-600: oklch(0.45 0.18 240);
+  --color-primary-700: oklch(0.38 0.16 240);
+  --color-primary-800: oklch(0.32 0.13 240);
+  --color-primary-900: oklch(0.27 0.1 240);
+  --color-primary-950: oklch(0.18 0.07 240);
+
+  /* Secondary - Medical Green (Health, Care) */
+  --color-secondary-50: oklch(0.98 0.02 160);
+  --color-secondary-100: oklch(0.95 0.04 160);
+  --color-secondary-200: oklch(0.90 0.08 160);
+  --color-secondary-300: oklch(0.82 0.12 160);
+  --color-secondary-400: oklch(0.72 0.15 160);
+  --color-secondary-500: oklch(0.60 0.16 160);
+  --color-secondary-600: oklch(0.50 0.14 160);
+  --color-secondary-700: oklch(0.42 0.12 160);
+  --color-secondary-800: oklch(0.35 0.10 160);
+  --color-secondary-900: oklch(0.30 0.08 160);
+  --color-secondary-950: oklch(0.20 0.05 160);
+
+  /* Neutral Slate */
   --color-slate-50: oklch(0.984 0.003 247.858);
   --color-slate-100: oklch(0.968 0.007 247.896);
   --color-slate-200: oklch(0.929 0.013 255.508);
@@ -25,41 +51,49 @@
   --color-slate-800: oklch(0.279 0.041 260.031);
   --color-slate-900: oklch(0.208 0.042 265.755);
   --color-slate-950: oklch(0.129 0.042 264.695);
-
-  --color-teal-50: oklch(99.48% 0.0032 197.11);
-  --color-teal-100: oklch(98.28% 0.0074 197.04);
-  --color-teal-200: oklch(96.36% 0.0179 196.86);
-  --color-teal-300: oklch(93.55% 0.0283 196.68);
-  --color-teal-400: oklch(89.79% 0.0396 196.47);
-  --color-teal-500: oklch(84.99% 0.0526 196.2);
-  --color-teal-600: oklch(78.05% 0.0652 195.9);
-  --color-teal-700: oklch(69.85% 0.0817 195.44);
-  --color-teal-800: oklch(59.53% 0.1 194.8);
-  --color-teal-900: oklch(54.08% 0.0908 194.8);
-  --color-teal-950: oklch(32.68% 0.047 195.1);
 }
 
 @theme inline {
   --animate-scroll: scroll var(--duration, 40s) var(--direction, forwards) linear infinite;
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-slide-up: slide-up 0.5s ease-out;
 
-  /* https://tailwindcss.com/docs/font-family#customizing-your-theme */
-  --font-dm-sans: "DM Sans", sans-serif;
-  --font-work-sans: "Work Sans", sans-serif;
+  /* Fonts - Inter for English, Cairo for Arabic */
+  --font-sans: "Inter", "Cairo", sans-serif;
+  --font-heading: "Inter", "Cairo", sans-serif;
+  --font-arabic: "Cairo", sans-serif;
 
   @keyframes scroll {
     to {
       transform: translate(calc(-50% - 0.5rem));
     }
   }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 /*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  Compatibility styles for Tailwind CSS v4
 */
 @layer base {
 
@@ -68,27 +102,130 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-slate-200, currentColor);
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply font-work-sans;
+    @apply font-sans text-slate-700 antialiased;
+  }
+
+  /* RTL Support */
+  [dir="rtl"] body {
+    @apply font-arabic;
   }
 
   h1,
   h2,
   h3,
   h4,
-  .dm-sans {
-    @apply font-dm-sans;
+  h5,
+  h6 {
+    @apply font-heading font-semibold text-slate-900;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] h5,
+  [dir="rtl"] h6 {
+    @apply font-arabic;
   }
 
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  a {
+    @apply transition-colors;
+  }
 }
 
+/* Component utilities */
 @utility card {
-  @apply relative z-10 flex h-full flex-col border-dashed border-slate-300 p-4 before:absolute before:inset-0 before:-z-1 before:bg-linear-to-b/oklch before:via-80% before:opacity-0 hover:before:from-transparent hover:before:via-transparent hover:before:to-teal-500/20 hover:before:opacity-100 focus:outline-hidden focus:before:from-transparent focus:before:via-transparent focus:before:to-teal-500/20 focus:before:opacity-100 md:p-6;
+  @apply relative z-10 flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md;
+}
+
+@utility card-hover {
+  @apply hover:border-primary-200 hover:shadow-lg;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2;
+  background-color: #3F8DFF;
+
+  &:hover {
+    background-color: #2b7aef;
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  &:focus {
+    ring-color: #3F8DFF;
+  }
+}
+
+@utility btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-secondary-600 px-6 py-3 font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2;
+
+  &:hover {
+    background-color: #1FBE67;
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+@utility btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 px-6 py-3 font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2;
+  border-color: #3F8DFF;
+  color: #3F8DFF;
+
+  &:hover {
+    background-color: #3F8DFF;
+    color: white;
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  &:focus {
+    ring-color: #3F8DFF;
+  }
+}
+
+@utility btn-whatsapp {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-medium text-white transition-all hover:bg-[#1ebe5a] focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2;
+
+  &:hover {
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+@utility section-padding {
+  @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+}
+
+@utility container-narrow {
+  @apply mx-auto max-w-5xl px-4;
+}
+
+@utility gradient-primary {
+  @apply bg-gradient-to-br from-primary-500 to-primary-700;
+}
+
+@utility gradient-hero {
+  @apply bg-gradient-to-br from-primary-50 via-white to-secondary-50;
+}
+
+/* RTL-specific utilities */
+@utility rtl-flip {
+  [dir="rtl"] & {
+    transform: scaleX(-1);
+  }
+}
+
+/* Selection colors */
+::selection {
+  @apply bg-primary-200 text-primary-900;
 }
