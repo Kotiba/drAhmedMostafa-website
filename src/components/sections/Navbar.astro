@@ -2,8 +2,7 @@
 import {
   type Language,
   getTranslations,
-  getAlternateUrl,
-  languages,
+  localizedUrl,
 } from "@i18n/index";
 import LanguageSwitcher from "@components/ui/LanguageSwitcher.astro";
 import LogoEn from "@components/ui/LogoEn.astro";
@@ -17,122 +16,107 @@ const { lang } = Astro.props;
 const t = getTranslations(lang);
 const currentPath = Astro.url.pathname;
 
+const homeHref = localizedUrl(lang);
+
 const navLinks = [
-  { href: `/${lang}`, label: t.nav.home },
-  { href: `/${lang}/about`, label: t.nav.about },
-  { href: `/${lang}/services`, label: t.nav.services },
-  { href: `/${lang}/videos`, label: t.nav.videos },
-  { href: `/${lang}/blog`, label: t.nav.blog },
-  { href: `/${lang}/contact`, label: t.nav.contact },
+  { href: homeHref, label: t.nav.home },
+  { href: localizedUrl(lang, "/about"), label: t.nav.about },
+  { href: localizedUrl(lang, "/services"), label: t.nav.services },
+  { href: localizedUrl(lang, "/videos"), label: t.nav.videos },
+  { href: localizedUrl(lang, "/blog"), label: t.nav.blog },
+  { href: localizedUrl(lang, "/contact"), label: t.nav.contact },
 ];
 
 const isActive = (href: string) => {
-  if (href === `/${lang}`) {
-    return currentPath === `/${lang}` || currentPath === `/${lang}/`;
+  if (href === homeHref) {
+    return currentPath === homeHref || currentPath === `${homeHref}/`;
   }
   return currentPath.startsWith(href);
 };
 ---
 
-<!-- Navbar wrapper with consistent padding pattern -->
-<div class="fixed top-5 right-0 left-0 z-50 px-8 sm:px-10 lg:px-8 xl:px-0">
-  <div class="mx-auto max-w-6xl">
-    <header
-      class="flex w-full rounded-full border border-slate-200 bg-white/95 p-4 shadow-sm backdrop-blur-sm"
-    >
-      <nav class="relative mx-auto w-full px-4 sm:px-6 lg:px-8">
-        <div class="flex h-14 items-center justify-between">
-          <!-- Logo -->
-          <a href={`/${lang}`} class="text-primary-700 flex items-center gap-2">
-            {
-              lang === "en" ? (
-                <LogoEn class="h-12 w-auto" />
-              ) : (
-                <LogoAr class="h-12 w-auto" />
-              )
-            }
-          </a>
+<!-- Full-width navbar — background spans edge-to-edge, inner content matches the site's max-w-5xl container -->
+<div class="fixed top-0 right-0 left-0 z-50 border-b border-slate-100 bg-white">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-20 items-center justify-between">
 
-          <!-- Desktop Navigation -->
-          <div class="hidden lg:flex lg:items-center lg:gap-1">
-            {
-              navLinks.map((link) => (
-                <a
-                  href={link.href}
-                  class={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive(link.href)
-                      ? "bg-primary-50 text-primary-700"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                  }`}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                >
-                  {link.label}
-                </a>
-              ))
-            }
-          </div>
+      <!-- Logo -->
+      <a href={homeHref} class="text-primary-700 flex items-center gap-2">
+        {
+          lang === "en" ? (
+            <LogoEn class="h-12 w-auto" />
+          ) : (
+            <LogoAr class="h-12 w-auto" />
+          )
+        }
+      </a>
 
-          <!-- Right Side: Language + CTA -->
-          <div class="flex items-center gap-3">
-            <LanguageSwitcher lang={lang} />
-
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex lg:items-center lg:gap-1">
+        {
+          navLinks.map((link) => (
             <a
-              href={`/${lang}/book`}
-              class="btn-primary hidden text-sm sm:inline-flex"
+              href={link.href}
+              class={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                isActive(link.href)
+                  ? "text-primary-700"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+              }`}
+              aria-current={isActive(link.href) ? "page" : undefined}
             >
-              {t.nav.bookAppointment}
+              {link.label}
             </a>
+          ))
+        }
+      </div>
 
-            <!-- Mobile Menu Button -->
-            <button
-              type="button"
-              class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
-              aria-label="Toggle menu"
-              data-hs-collapse="#mobile-nav"
-            >
-              <svg
-                class="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M4 6h16M4 12h16M4 18h16"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
+      <!-- Right Side: Language + CTA -->
+      <div class="flex items-center gap-3">
+        <LanguageSwitcher lang={lang} />
 
-        <!-- Mobile Navigation -->
-        <div
-          id="mobile-nav"
-          class="hidden border-t border-slate-100 py-4 lg:hidden"
+        <a
+          href={localizedUrl(lang, "/book")}
+          class="btn-primary hidden text-sm sm:inline-flex"
         >
-          <div class="flex flex-col gap-1">
-            {
-              navLinks.map((link) => (
-                <a
-                  href={link.href}
-                  class={`rounded-lg px-4 py-3 font-medium transition-colors ${
-                    isActive(link.href)
-                      ? "bg-primary-50 text-primary-700"
-                      : "text-slate-600 hover:bg-slate-50"
-                  }`}
-                >
-                  {link.label}
-                </a>
-              ))
-            }
-            <a href={`/${lang}/book`} class="btn-primary mt-2 text-center">
-              {t.nav.bookAppointment}
+          {t.nav.bookAppointment}
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+          aria-label="Toggle menu"
+          data-hs-collapse="#mobile-nav"
+        >
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-nav" class="hidden border-t border-slate-100 py-4 lg:hidden">
+      <div class="flex flex-col gap-1">
+        {
+          navLinks.map((link) => (
+            <a
+              href={link.href}
+              class={`rounded-lg px-4 py-3 font-medium transition-colors ${
+                isActive(link.href)
+                  ? "text-primary-700"
+                  : "text-slate-600 hover:bg-slate-50"
+              }`}
+            >
+              {link.label}
             </a>
-          </div>
-        </div>
-      </nav>
-    </header>
+          ))
+        }
+        <a href={localizedUrl(lang, "/book")} class="btn-primary mt-2 text-center">
+          {t.nav.bookAppointment}
+        </a>
+      </div>
+    </div>
   </div>
 </div>
 

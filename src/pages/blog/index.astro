@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@layout/BaseLayout.astro";
-import { getTranslations } from "@i18n/index";
+import { getTranslations, localizedUrl } from "@i18n/index";
 import { getCollection } from "astro:content";
 
 const lang = "ar";
@@ -27,7 +27,7 @@ const formattedArticles = articles.map((article) => ({
 
 <BaseLayout seo={seo} lang={lang}>
     <section class="gradient-hero section-padding">
-        <div class="mx-auto max-w-6xl">
+        <div class="mx-auto max-w-5xl">
             <div class="mb-16 text-center">
                 <p class="text-secondary-600 mb-4 font-medium">
                     {t.blog.subtitle}
@@ -42,7 +42,7 @@ const formattedArticles = articles.map((article) => ({
                     <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                         {formattedArticles.map((article) => (
                             <a
-                                href={`/${lang}/blog/${article.slug}`}
+                                href={localizedUrl(lang, `/blog/${article.slug}`)}
                                 class="card card-hover group"
                             >
                                 <div class="flex-1">

@@ -1,25 +1,29 @@
 ---
 import BaseLayout from "@layout/BaseLayout.astro";
 import HeroSection from "@components/sections/HeroSection.astro";
-import ServicesOverview from "@components/sections/ServicesOverview.astro";
 import TrustIndicators from "@components/sections/TrustIndicators.astro";
+import WhyChooseUs from "@components/sections/WhyChooseUs.astro";
+import ServicesOverview from "@components/sections/ServicesOverview.astro";
 import Testimonials from "@components/sections/Testimonials.astro";
-import CTASection from "@components/sections/CTASection.astro";
+import BlogPreview from "@components/sections/BlogPreview.astro";
+import LocationsSection from "@components/sections/LocationsSection.astro";
 import { getTranslations } from "@i18n/index";
 
 const lang = "en";
 const t = getTranslations(lang);
 
 const seo = {
-    title: `${t.siteName} | ${t.hero.title}`,
+    title: `${t.siteName} | Consultant Gastroenterologist & Liver Specialist`,
     description: t.siteDescription,
 };
 ---
 
 <BaseLayout seo={seo} lang={lang}>
     <HeroSection lang={lang} />
-    <TrustIndicators lang={lang} />
     <ServicesOverview lang={lang} />
+    <TrustIndicators lang={lang} />
+    <WhyChooseUs lang={lang} />
     <Testimonials lang={lang} />
-    <CTASection lang={lang} />
+    <BlogPreview lang={lang} />
+    <LocationsSection lang={lang} />
 </BaseLayout>

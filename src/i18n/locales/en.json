@@ -11,9 +11,12 @@
         "bookAppointment": "Book Appointment"
     },
     "hero": {
-        "title": "Your Health, Our Priority",
         "subtitle": "Dr. Ahmed Mostafa",
-        "description": "Dr. Ahmed Mostafa is a consultant gastroenterologist and liver specialist, providing accurate diagnosis and evidence-based care for digestive and liver diseases, with a strong focus on patient-centred treatment and long-term health.",
+        "title": "Specialised Care for Digestive & Liver Health",
+        "titleAccent": "&",
+        "description": [
+            "Dr. Ahmed Mostafa is a consultant gastroenterologist and liver specialist, providing accurate diagnosis and evidence-based care for digestive and liver diseases, with a strong focus on patient-centred treatment and long-term health."
+        ],
         "cta": "Book an Appointment",
         "secondaryCta": "Learn More"
     },
@@ -28,8 +31,9 @@
     },
     "services": {
         "title": "Our Services",
-        "subtitle": "Comprehensive Medical Care",
-        "description": "We offer a wide range of medical services to meet your healthcare needs.",
+        "subtitle": "Expert Care for Every Digestive Health Need",
+        "subtitleAccent": "Health",
+        "description": "We combine clinical expertise with advanced technology to deliver exceptional outcomes.",
         "items": [
             {
                 "title": "Weight Loss & Gastric Balloon",
@@ -102,28 +106,34 @@
         "subtitle": "Trusted by Thousands",
         "items": [
             {
-                "text": "Dr. Ahmed is incredibly knowledgeable and caring. He explained everything clearly and made me feel at ease throughout the entire process.",
-                "platform": "google"
+                "text": "Dr. Ahmed is a specialist in liver and internal medicine. He was extremely understanding and a good listener. He explained my nephew's condition in detail, clearly and simply, and was respectful in his dealings with us. He gave us hope for my nephew's treatment, and we left his clinic feeling comfortable and reassured.",
+                "author": "Mohanad N",
+                "platform": "vezeeta"
             },
             {
-                "text": "After years of digestive issues, I finally found the right doctor. His diagnosis was spot on and the treatment plan worked perfectly.",
-                "platform": "google"
+                "text": "A respectful, knowledgeable doctor, a very good listener, polite with a calm demeanor, mastery of his specialty. He gives the patient enough time to explain and conveys information in a simple and understandable way. I honestly benefited from him.",
+                "author": "Issa H",
+                "platform": "clinido"
             },
             {
-                "text": "Professional, compassionate, and thorough. Dr. Mostafa took the time to listen and provided excellent care. Highly recommended!",
-                "platform": "facebook"
+                "text": "Honestly, the doctor is one of the best I have dealt with. May God bless him. The reception was very good, and he was a very good listener and patient, especially since I had prepared a lot of questions. He noticed that and waited for me to ask all my questions before I left.",
+                "author": "Mahmoud M",
+                "platform": "vezeeta"
             },
             {
-                "text": "The gastric balloon procedure was smooth and painless. Dr. Ahmed guided me every step of the way. I've already lost 15 kg!",
-                "platform": "google"
+                "text": "Dr. Ahmed, may God bless him, heard everything with utmost understanding and discussed every point. He was reassuring, and even when I needed him the next day, he replied to me very quickly and extensively. Thank you, Doctor.",
+                "author": "Amr a.",
+                "platform": "clinido"
             },
             {
-                "text": "Best gastroenterologist I've ever visited. The clinic is modern and the staff is very friendly. Five stars all the way.",
-                "platform": "facebook"
+                "text": "An amazing and very respectful doctor. He explains the minutest details to the patient. I didn't need to ask any questions because the doctor covered everything in his explanation. I am truly very happy that I visited the doctor.",
+                "author": "Yasmine M.",
+                "platform": "vezeeta"
             },
             {
-                "text": "Dr. Ahmed's expertise in liver diseases is remarkable. He diagnosed my condition quickly and the treatment has been very effective.",
-                "platform": "google"
+                "text": "As always, Dr. Ahmed is more than wonderful, a listener to the patient, patient, cheerful, and reassures the patient no matter how tense they are. Thank you very much, our virtuous doctor.",
+                "author": "Amr A.",
+                "platform": "clinido"
             }
         ]
     },
@@ -138,5 +148,78 @@
         "viewAll": "View All",
         "back": "Back",
         "loading": "Loading..."
+    },
+    "locations": {
+        "title": "Our Locations & Working Hours",
+        "tagline": "Visit Us",
+        "description": "Visit us at one of our three specialized clinics designed for your comfort and care.",
+        "hoursTitle": "Working Hours",
+        "bookingNote": "* Please book in advance explicitly via WhatsApp.",
+        "items": [
+            {
+                "name": "Zahraa Maadi Clinic",
+                "title": "Zahraa Maadi",
+                "address": "Carrefour St, Tower 10080, In front of KFC & Tefal Zahran, Above El Nasr Sport Center, Beside Perfect Lab.",
+                "mapQuery": "Zahraa Al Maadi, Carrefour Street, Tower 10080",
+                "mapLink": "https://maps.app.goo.gl/Kw1uvgCUTDuSrTkb7",
+                "whatsapp": "201044591549",
+                "hours": [
+                    {
+                        "days": "Monday",
+                        "time": "5:00 PM"
+                    },
+                    {
+                        "days": "Thursday",
+                        "time": "5:00 PM"
+                    }
+                ]
+            },
+            {
+                "name": "Mohandessin Clinic",
+                "title": "Mohandessin",
+                "address": "51 El Hegaz St, off Gameat El Dewal St, Endoscope Center, In front of Hamdeya Shazelya Mosque.",
+                "mapQuery": "51 El Hegaz Street, Mohandessin",
+                "mapLink": "https://maps.app.goo.gl/BHeJ2UDsidQmS9rN8",
+                "whatsapp": "201501994599",
+                "note": "By Appointment",
+                "hours": [
+                    {
+                        "days": "Sat & Mon",
+                        "time": "9:00 AM"
+                    },
+                    {
+                        "days": "Wed & Thu",
+                        "time": "11:00 AM"
+                    }
+                ]
+            },
+            {
+                "name": "Maadi Clinic",
+                "title": "Maadi",
+                "address": "29 Abdel Moniem Riad St, Above Al Osra Al Saeeda Supermarket, In front of Asmak Al Horreya, 5th Floor, Arab Maadi Sq.",
+                "mapQuery": "29 Abdel Moniem Riad Street, Maadi",
+                "mapLink": "https://maps.app.goo.gl/auRR4VaqNJsjXW6ZA",
+                "whatsapp": "201501994599",
+                "note": "First come, first served",
+                "hours": [
+                    {
+                        "days": "Saturday",
+                        "time": "6:00 PM"
+                    },
+                    {
+                        "days": "Monday",
+                        "time": "8:00 PM"
+                    },
+                    {
+                        "days": "Thursday",
+                        "time": "8:00 PM"
+                    },
+                    {
+                        "days": "Friday",
+                        "time": "6:00 PM"
+                    }
+                ]
+            }
+        ]
     }
 }

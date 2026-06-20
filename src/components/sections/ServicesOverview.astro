@@ -1,15 +1,14 @@
 ---
+// ── Services section — two-column layout ──
+// Heading + 2-column service list on one side, image collage on the other.
+// Columns are vertically centered and the list is split into two sub-columns
+// so its height tracks the image block.
 import { type Language, getTranslations } from "@i18n/index";
 import { Image } from "astro:assets";
 
-// Static image imports
-import weightLossImg from "@images/Weight loss capsule.png";
-import gastritisImg from "@images/Gastritis and H Pylori.png";
-import esophagusImg from "@images/Esophagus.png";
-import colonImg from "@images/Colon.png";
-import liverImg from "@images/Liver.png";
-import gallbladderImg from "@images/Gallbladder.png";
-import pancreasImg from "@images/Pancreas.png";
+import stomachImg   from "@images/Stomach.png";
+import intestineImg from "@images/Intestine.png";
+import liverImg     from "@images/Liver.png";
 import endoscopyImg from "@images/Endoscopy.png";
 
 interface Props {
@@ -19,117 +18,172 @@ interface Props {
 const { lang } = Astro.props;
 const t = getTranslations(lang);
 
-const images = [
-    weightLossImg,
-    gastritisImg,
-    esophagusImg,
-    colonImg,
-    liverImg,
-    gallbladderImg,
-    pancreasImg,
-    endoscopyImg,
+const serviceItems = (t.services as any).items as { title: string; description: string }[];
+
+const imageCards = [
+    { src: stomachImg,   captionKey: "Advanced treatments." },
+    { src: intestineImg, captionKey: "Better outcomes." },
+    { src: liverImg,     captionKey: "Personalised plans." },
+    { src: endoscopyImg, captionKey: "Modern technology." },
 ];
 
-const serviceItems = (t.services as any).items as {
-    title: string;
-    description: string;
-}[];
+const icons = [
+    `<path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/><path d="M18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/>`,
+    `<path d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>`,
+    `<path d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/><path d="M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z"/>`,
+    `<path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/>`,
+    `<path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>`,
+    `<path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.249-8.25-3.285Z"/>`,
+    `<path d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>`,
+    `<path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>`,
+];
+
+const subtitle: string = (t.services as any).subtitle || "";
+const accent: string = (t.services as any).subtitleAccent || "";
+const headingParts = accent && subtitle.includes(accent) ? subtitle.split(accent) : null;
 ---
 
-<section class="section-padding bg-slate-50" id="services">
-    <div class="mx-auto max-w-6xl">
-        <!-- Section Header -->
-        <div class="mb-14 text-center">
-            <!-- <span
-                class="text-primary-600 bg-primary-50 mb-4 inline-block rounded-full px-4 py-1.5 text-sm font-semibold tracking-wide"
-            >
-                {t.services.subtitle}
-            </span> -->
-            <h2 class="mb-4 text-3xl font-bold text-slate-900 sm:text-4xl">
-                {t.services.title}
-            </h2>
-            <p class="mx-auto max-w-2xl text-lg text-slate-500">
-                {t.services.description}
-            </p>
-        </div>
+<section class="bg-white py-20 md:py-28" id="services">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <!-- Columns auto-flow with text direction: in LTR the text (first in DOM)
+             sits left and images right; in RTL the grid mirrors automatically,
+             putting text on the right and images on the left. No explicit
+             col-start (which counts from the right in RTL and inverts this). -->
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-20">
 
-        <!-- Services Grid: 1 col mobile → 2 cols sm → 4 cols lg -->
-        <div
-            class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7"
-        >
-            {
-                serviceItems.map((service, i) => (
-                    <article class="service-card group">
-                        {/* Image */}
-                        <div class="relative overflow-hidden">
+            <!-- ── Heading + 2-column service list (vertically centered) ── -->
+            <div class="flex flex-col justify-center">
+                <span class="section-label">{t.services.title}</span>
+                {headingParts ? (
+                    <h2 class="section-title mt-3">
+                        {headingParts[0]}<span class="text-secondary-600">{accent}</span>{headingParts.slice(1).join(accent)}
+                    </h2>
+                ) : (
+                    <h2 class="section-title mt-3">
+                        {subtitle}
+                    </h2>
+                )}
+                <span class="heading-divider"></span>
+                <p class="mb-6 max-w-md text-base leading-relaxed text-slate-500">
+                    {t.services.description}
+                </p>
+
+                <ul class="grid grid-cols-1 gap-x-6 gap-y-0 sm:grid-cols-2" role="list">
+                    {serviceItems.map((item, i) => (
+                        <li class="alt-service-row">
+                            <span class="alt-service-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-[18px] w-[18px]" set:html={icons[i % icons.length]} />
+                            </span>
+                            <span class="alt-service-label">{item.title}</span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <!-- ── 2×2 image collage ── -->
+            <div class="min-w-0">
+                <div class="alt-img-grid">
+                    {imageCards.map((card) => (
+                        <div class="alt-img-card">
                             <Image
-                                src={images[i]}
-                                alt={service.title}
-                                class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                widths={[300, 450]}
-                                sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 22vw"
-                                quality={80}
+                                src={card.src}
+                                alt={card.captionKey}
+                                class="alt-img-card__photo"
+                                widths={[400, 700, 900]}
+                                sizes="(max-width:640px) 90vw, (max-width:1024px) 45vw, 33vw"
+                                quality={88}
                                 loading="lazy"
                             />
-                            {/* Subtle gradient overlay */}
-                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
                         </div>
+                    ))}
+                </div>
+            </div>
 
-                        {/* Text content */}
-                        <div class="flex flex-1 flex-col px-4 pt-5 pb-4">
-                            <h3 class="mb-3 text-base leading-snug font-bold text-slate-900">
-                                {service.title}
-                            </h3>
-                            <p class="text-[13px] leading-relaxed text-slate-500">
-                                {service.description}
-                            </p>
-                        </div>
-                    </article>
-                ))
-            }
         </div>
-
-        <!-- View All Link -->
-        <!-- <div class="mt-14 text-center">
-            <a href={`/${lang}/services`} class="btn-outline">
-                {t.common.viewAll}
-                <svg
-                    class="rtl-flip h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                </svg>
-            </a>
-        </div> -->
     </div>
 </section>
 
 <style>
-    .service-card {
-        display: flex;
-        flex-direction: column;
-        background: white;
-        border-radius: 17px;
-        overflow: hidden;
-        padding: 0;
-        box-shadow:
-            0 2px 2px rgba(0, 0, 0, 0.06),
-            0 6px 16px rgba(0, 0, 0, 0.05);
-        transition:
-            transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-            box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+/* ── Service list rows (2-column compact) ── */
+.alt-service-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--color-slate-100);
+}
 
-    .service-card:hover {
-        transform: translateY(-6px);
-        box-shadow:
-            0 12px 28px rgba(0, 0, 0, 0.12),
-            0 4px 12px rgba(0, 0, 0, 0.06);
+.alt-service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.95rem;
+    height: 1.95rem;
+    border-radius: 50%;
+    background: oklch(0.95 0.05 160);
+    color: var(--color-secondary-600);
+}
+
+.alt-service-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-navy-900);
+}
+
+/* ── Image collage 2×2 ── */
+.alt-img-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.alt-img-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #e8eef4;
+    aspect-ratio: 5 / 4.6;
+}
+
+.alt-img-card__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.alt-img-card:hover .alt-img-card__photo {
+    transform: scale(1.04);
+}
+
+.alt-img-card__caption {
+    position: absolute;
+    inset-inline: 1.1rem;
+    bottom: 1.1rem;
+}
+
+.alt-img-card__caption-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1a2e44;
+    margin-bottom: 0.35rem;
+}
+
+.alt-img-card__caption-line {
+    display: block;
+    width: 2rem;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--color-secondary-500);
+}
+
+@media (max-width: 560px) {
+    .alt-img-grid {
+        grid-template-columns: 1fr;
     }
+}
 </style>

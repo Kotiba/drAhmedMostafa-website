@@ -1,0 +1,158 @@
+---
+import { type Language, getTranslations, localizedUrl } from "@i18n/index";
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+
+// Pull latest 3 articles from the content collection
+// Articles live in src/content/articles/en/ or src/content/articles/ar/
+let articles: any[] = [];
+try {
+  const allArticles = await getCollection("articles");
+  // Only surface articles for the current language (id is prefixed `en/` or `ar/`).
+  // Never fall back to unprefixed articles — the blog route only builds
+  // en/ and ar/ slugs, so anything else would link to a 404.
+  articles = allArticles
+    .filter((a) => a.id.startsWith(`${lang}/`))
+    .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+    .slice(0, 3);
+} catch {
+  // Content collection unavailable — render nothing
+  articles = [];
+}
+
+// Format date for display
+function formatDate(date: Date, locale: string) {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-GB", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }).format(new Date(date));
+}
+
+// Build article slug URL
+function articleUrl(id: string, langCode: Language) {
+  // Strip language prefix if present
+  const slug = id.replace(/^(en|ar)\//, "").replace(/\.mdoc$/, "");
+  return localizedUrl(langCode, `/blog/${slug}`);
+}
+---
+
+{
+  articles.length > 0 && (
+    <section class="bg-white py-20 md:py-28" id="blog">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+
+        {/* Section header */}
+        <div class="mb-14 text-center">
+          <p class="section-label">
+            {(t as any).blogPreview?.tagline ?? (lang === "en" ? "Our Blog" : "مدونتنا")}
+          </p>
+          <h2 class="section-title mx-auto">
+            {(t as any).blogPreview?.title ?? (lang === "en" ? "Latest from Our Blog" : "أحدث مقالاتنا")}
+          </h2>
+          <span class="heading-divider mx-auto" />
+          <p class="mx-auto mt-2 max-w-xl text-base leading-relaxed text-slate-500">
+            {
+              (t as any).blogPreview?.description ??
+                (lang === "en"
+                  ? "Expert insights, helpful tips, and the latest updates on digestive and liver health from Dr. Ahmed Mostafa."
+                  : "رؤى الخبراء ونصائح مفيدة وآخر المستجدات حول صحة الجهاز الهضمي والكبد من د. أحمد مصطفى.")
+            }
+          </p>
+        </div>
+
+        {/* Articles grid */}
+        <div class="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {articles.map((article) => (
+            <article class="blog-card group flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+              {/* Thumbnail */}
+              <a href={articleUrl(article.id, lang)} class="block aspect-[16/9] overflow-hidden bg-slate-100">
+                {article.data.image ? (
+                  <img
+                    src={article.data.image}
+                    alt={article.data.title}
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div
+                    class="flex h-full w-full items-center justify-center"
+                    style="background: linear-gradient(135deg, var(--color-navy-100) 0%, var(--color-secondary-100) 100%);"
+                  >
+                    <svg
+                      class="h-12 w-12 text-navy-300"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.5"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                      />
+                    </svg>
+                  </div>
+                )}
+              </a>
+
+              {/* Content */}
+              <div class="flex flex-1 flex-col p-6">
+                {/* Meta: date + read time */}
+                <div class="mb-3 flex items-center gap-2 text-xs text-slate-400">
+                  <svg class="h-3.5 w-3.5 text-secondary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>{formatDate(article.data.date, lang)}</span>
+                  <span class="text-slate-200">·</span>
+                  <span>{lang === "en" ? "5 min read" : "٥ دقائق قراءة"}</span>
+                </div>
+
+                {/* Title */}
+                <h3 class="mb-3 font-heading text-lg font-bold leading-snug text-navy-900 transition-colors group-hover:text-secondary-600">
+                  <a href={articleUrl(article.id, lang)}>{article.data.title}</a>
+                </h3>
+
+                {/* Excerpt */}
+                <p class="mb-5 flex-1 text-sm leading-relaxed text-slate-500 line-clamp-3">
+                  {article.data.description}
+                </p>
+
+                {/* Read more link */}
+                <a
+                  href={articleUrl(article.id, lang)}
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary-600 transition-colors hover:text-secondary-700"
+                >
+                  {t.blog?.readMore ?? (lang === "en" ? "Read More" : "اقرأ المزيد")}
+                  <svg class="rtl-flip h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* View all CTA */}
+        <div class="mt-12 text-center">
+          <a href={localizedUrl(lang, "/blog")} class="btn-outline-navy">
+            {(t as any).blogPreview?.viewAll ?? (lang === "en" ? "View All Blog Posts" : "عرض جميع المقالات")}
+            <svg class="rtl-flip h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+  )
+}

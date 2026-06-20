@@ -1,8 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Inter:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Inter:wght@100..900&family=Kaisei+Decol:wght@400;500;700&display=swap");
 @import "tailwindcss";
 @import "preline/variants.css";
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+/* ── Zanjabeel — Arabic display font for headings/titles ── */
+@font-face { font-family: "Zanjabeel"; src: url("/fonts/Zanjabeel-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Zanjabeel"; src: url("/fonts/Zanjabeel-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Zanjabeel"; src: url("/fonts/Zanjabeel-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Zanjabeel"; src: url("/fonts/Zanjabeel-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Zanjabeel"; src: url("/fonts/Zanjabeel-ExtraBold.otf") format("opentype"); font-weight: 800; font-style: normal; font-display: swap; }
 
 @theme {
   /* Medical Color Palette - Blue (Trust) & Green (Health) */
@@ -26,7 +33,7 @@
   --color-primary-900: oklch(0.27 0.1 240);
   --color-primary-950: oklch(0.18 0.07 240);
 
-  /* Secondary - Medical Green (Health, Care) */
+  /* Secondary - Medical Green (Health, Care, Accent labels) */
   --color-secondary-50: oklch(0.98 0.02 160);
   --color-secondary-100: oklch(0.95 0.04 160);
   --color-secondary-200: oklch(0.90 0.08 160);
@@ -39,12 +46,35 @@
   --color-secondary-900: oklch(0.30 0.08 160);
   --color-secondary-950: oklch(0.20 0.05 160);
 
+  /* ─── REDESIGN: Brand Navy (headings, CTA bg, mockup dark tone) ─── */
+  --color-navy-50:  oklch(0.97 0.015 240);
+  --color-navy-100: oklch(0.93 0.03  240);
+  --color-navy-200: oklch(0.87 0.055 240);
+  --color-navy-300: oklch(0.76 0.09  240);
+  --color-navy-400: oklch(0.62 0.12  240);
+  --color-navy-500: oklch(0.50 0.14  240);
+  --color-navy-600: oklch(0.40 0.13  240);
+  --color-navy-700: oklch(0.33 0.11  240);
+  --color-navy-800: oklch(0.27 0.09  240);
+  --color-navy-900: #003C6B;   /* ← exact brand heading color */
+  --color-navy-950: oklch(0.13 0.07  240);
+  --color-navy-cta: #004E9A;   /* ← exact brand CTA / button color */
+
+  /* ─── REDESIGN: Surface / background tokens ─── */
+  --color-surface-hero:    #FAF9F9;  /* Hero light neutral bg */
+  --color-surface-feature: oklch(0.935 0.030 220);  /* "Why Choose Us" light blue */
+  --color-surface-light:   oklch(0.975 0.004 240);  /* Footer light gray bg */
+
+  /* ─── REDESIGN: WhatsApp brand green (tokenised) ─── */
+  --color-whatsapp:       oklch(0.72 0.18 148);
+  --color-whatsapp-hover: oklch(0.66 0.18 148);
+
   /* Neutral Slate */
   --color-slate-50: oklch(0.984 0.003 247.858);
   --color-slate-100: oklch(0.968 0.007 247.896);
   --color-slate-200: oklch(0.929 0.013 255.508);
   --color-slate-300: oklch(0.869 0.022 252.894);
-  --color-slate-400: oklch(0.704 0.04 256.788);
+  --color-slate-400: oklch(0.704 0.04  256.788);
   --color-slate-500: oklch(0.554 0.046 257.417);
   --color-slate-600: oklch(0.446 0.043 257.281);
   --color-slate-700: oklch(0.372 0.044 257.287);
@@ -58,10 +88,12 @@
   --animate-fade-in: fade-in 0.5s ease-out;
   --animate-slide-up: slide-up 0.5s ease-out;
 
-  /* Fonts - Inter for English, Cairo for Arabic */
+  /* ─── REDESIGN: Kaisei Decol display font for headings, Inter for body, Cairo for Arabic ─── */
   --font-sans: "Inter", "Cairo", sans-serif;
-  --font-heading: "Inter", "Cairo", sans-serif;
+  --font-heading: "Kaisei Decol", "Cairo", Georgia, serif;
   --font-arabic: "Cairo", sans-serif;
+  /* Arabic display font for titles/headings */
+  --font-arabic-heading: "Zanjabeel", "Cairo", sans-serif;
 
   @keyframes scroll {
     to {
@@ -70,25 +102,13 @@
   }
 
   @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
+    from { opacity: 0; }
+    to   { opacity: 1; }
   }
 
   @keyframes slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 }
 
@@ -124,7 +144,8 @@
   h4,
   h5,
   h6 {
-    @apply font-heading font-semibold text-slate-900;
+    @apply font-heading font-semibold;
+    color: #003C6B;
   }
 
   [dir="rtl"] h1,
@@ -133,7 +154,7 @@
   [dir="rtl"] h4,
   [dir="rtl"] h5,
   [dir="rtl"] h6 {
-    @apply font-arabic;
+    font-family: var(--font-arabic-heading);
   }
 
   button:not(:disabled),
@@ -146,7 +167,10 @@
   }
 }
 
-/* Component utilities */
+/* ────────────────────────────────────────────
+   Component utilities
+──────────────────────────────────────────── */
+
 @utility card {
   @apply relative z-10 flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md;
 }
@@ -155,17 +179,25 @@
   @apply hover:border-primary-200 hover:shadow-lg;
 }
 
+/* ── Buttons ── */
+
 @utility btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2;
-  background-color: #3F8DFF;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2;
+  background-color: var(--color-primary-600);
 
   &:hover {
-    background-color: #2b7aef;
+    background-color: var(--color-primary-700);
     transform: translateY(-2px) scale(1.02);
   }
+}
 
-  &:focus {
-    ring-color: #3F8DFF;
+@utility btn-navy {
+  /* ─── REDESIGN: Brand CTA — Hero "Book Appointment", etc. ─── */
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-medium text-white transition-colors duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-navy-400 focus:ring-offset-2;
+  background-color: var(--color-navy-cta);  /* #004E9A */
+
+  &:hover {
+    background-color: #003C6B;
   }
 }
 
@@ -173,34 +205,58 @@
   @apply inline-flex items-center justify-center gap-2 rounded-full bg-secondary-600 px-6 py-3 font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2;
 
   &:hover {
-    background-color: #1FBE67;
+    background-color: var(--color-secondary-500);
     transform: translateY(-2px) scale(1.02);
   }
 }
 
 @utility btn-outline {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 px-6 py-3 font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2;
-  border-color: #3F8DFF;
-  color: #3F8DFF;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary-600 px-6 py-3 font-medium text-primary-600 transition-all focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2;
 
   &:hover {
-    background-color: #3F8DFF;
+    background-color: var(--color-primary-600);
     color: white;
     transform: translateY(-2px) scale(1.02);
   }
+}
 
-  &:focus {
-    ring-color: #3F8DFF;
+@utility btn-outline-navy {
+  /* ─── REDESIGN: Navy outline — Blog "View All Blog Posts" ─── */
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-navy-900 px-8 py-3 font-medium text-navy-900 transition-all focus:outline-none focus:ring-2 focus:ring-navy-400 focus:ring-offset-2;
+
+  &:hover {
+    background-color: var(--color-navy-900);
+    color: white;
+    transform: translateY(-1px);
+  }
+}
+
+@utility btn-outline-green {
+  /* ─── REDESIGN: Green outline — Footer "Chat on WhatsApp" ─── */
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 px-6 py-3 font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2;
+  border-color: var(--color-secondary-500);
+  color: var(--color-secondary-600);
+  --tw-ring-color: var(--color-secondary-400);
+
+  &:hover {
+    background-color: var(--color-secondary-500);
+    color: white;
+    transform: translateY(-1px);
   }
 }
 
 @utility btn-whatsapp {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-medium text-white transition-all hover:bg-[#1ebe5a] focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2;
+  background-color: var(--color-whatsapp);
+  --tw-ring-color: var(--color-whatsapp);
 
   &:hover {
+    background-color: var(--color-whatsapp-hover);
     transform: translateY(-2px) scale(1.02);
   }
 }
+
+/* ── Layout helpers ── */
 
 @utility section-padding {
   @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
@@ -210,6 +266,8 @@
   @apply mx-auto max-w-5xl px-4;
 }
 
+/* ── Gradient helpers ── */
+
 @utility gradient-primary {
   @apply bg-gradient-to-br from-primary-500 to-primary-700;
 }
@@ -218,7 +276,32 @@
   @apply bg-gradient-to-br from-primary-50 via-white to-secondary-50;
 }
 
-/* RTL-specific utilities */
+/* ─── REDESIGN: Typography helpers ─── */
+
+@utility section-label {
+  /* Small uppercase green label above section headings */
+  @apply mb-3 inline-block text-sm font-semibold uppercase tracking-widest text-secondary-600;
+}
+
+@utility display-heading {
+  /* Large serif display heading */
+  @apply font-heading font-bold leading-tight text-navy-900;
+}
+
+@utility section-title {
+  /* Standardized section heading — consistent size + brand color site-wide.
+     Arabic uses Zanjabeel via the [dir="rtl"] h1–h6 rule above. */
+  @apply font-heading font-semibold leading-tight text-3xl sm:text-4xl;
+  color: #003c6b;
+}
+
+@utility heading-divider {
+  /* Short green accent line under section headings */
+  @apply mt-4 mb-6 block h-0.5 w-10 rounded-sm bg-secondary-500;
+}
+
+/* ── RTL-specific utilities ── */
+
 @utility rtl-flip {
   [dir="rtl"] & {
     transform: scaleX(-1);
@@ -227,5 +310,19 @@
 
 /* Selection colors */
 ::selection {
-  @apply bg-primary-200 text-primary-900;
+  @apply bg-secondary-100 text-secondary-900;
+}
+
+/* ── Arabic titles use the Zanjabeel display font ──
+   Unlayered (outside @layer) so it overrides the `font-heading` utility that
+   Tailwind emits in its utilities layer. */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6,
+[dir="rtl"] .section-title,
+[dir="rtl"] .display-heading {
+  font-family: var(--font-arabic-heading);
 }

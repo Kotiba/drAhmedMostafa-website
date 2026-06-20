@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
-import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import markdoc from "@astrojs/markdoc";
 
@@ -12,12 +11,14 @@ export default defineConfig({
   prefetch: true,
   trailingSlash: "never",
 
-  // i18n configuration for Arabic and English
+  // i18n configuration for Arabic and English.
+  // Arabic-first: Arabic is the default locale, served unprefixed at the root
+  // (`/`); English is served under `/en`. Keep in sync with src/i18n/config.ts.
   i18n: {
-    defaultLocale: "en",
+    defaultLocale: "ar",
     locales: ["en", "ar"],
     routing: {
-      prefixDefaultLocale: true,
+      prefixDefaultLocale: false,
     },
   },
 
@@ -27,10 +28,14 @@ export default defineConfig({
   ],
 
   vite: {
-    plugins: [tailwindcss()],
+    // JSDoc cast: @tailwindcss/vite's Plugin type doesn't line up with the Vite
+    // types Astro bundles, but it's functionally correct.
+    plugins: /** @type {any} */ ([tailwindcss()]),
   },
 
-  // Static output for Cloudflare Pages
+  // Fully static site — deploy the `dist/` output directly to Cloudflare Pages
+  // (no adapter needed). Images are optimized with sharp at build time and
+  // served as static files under /_astro. Adding the Cloudflare SSR adapter
+  // here builds an unnecessary _worker.js and breaks static asset serving.
   output: "static",
-  adapter: cloudflare(),
 });

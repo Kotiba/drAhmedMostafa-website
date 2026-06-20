@@ -5,6 +5,7 @@ export {
     getLangFromUrl,
     getAlternateLang,
     getAlternateUrl,
+    localizedUrl,
     isRTL,
     getDirection
 } from "./config";

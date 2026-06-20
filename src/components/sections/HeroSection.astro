@@ -1,7 +1,7 @@
 ---
-import { type Language, getTranslations } from "@i18n/index";
+import { type Language, getTranslations, localizedUrl } from "@i18n/index";
 import { Image } from "astro:assets";
-import doctorImage from "@images/Doctor Ahmed Mostafa.png";
+import heroImage from "@images/Hero Image.png";
 
 interface Props {
   lang: Language;
@@ -9,83 +9,101 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang);
+const isRtl = lang === "ar";
 ---
 
-<section class="gradient-hero relative overflow-hidden">
-  <!-- Background Pattern -->
-  <div class="absolute inset-0 opacity-20">
-    <!-- Top-left blue -->
+<!--
+  Hero layout:
+  - Left half: text content, padded
+  - Right half: image fills full column height with object-cover, no round corners on outer edges
+-->
+<section
+  class="relative overflow-hidden"
+  style="background-color: var(--color-surface-hero); min-height: 600px;"
+>
+  <div class="grid h-full grid-cols-1 lg:grid-cols-2">
+    <!-- ── TEXT — order-2 on mobile (below the image), inline-start on desktop ── -->
     <div
-      class="bg-primary-400 absolute top-20 left-10 h-96 w-96 rounded-full blur-3xl"
+      class={`order-2 flex flex-col justify-center px-6 py-14 sm:px-10 lg:order-1 lg:px-16 lg:py-28 xl:px-20 ${isRtl ? "text-right" : ""}`}
     >
-    </div>
-    <!-- Bottom-right green -->
-    <div
-      class="bg-secondary-200 absolute right-10 bottom-20 h-96 w-96 rounded-full blur-3xl"
-    >
-    </div>
-    <!-- Bottom-left green -->
-    <div
-      class="bg-secondary-200 absolute bottom-20 left-10 h-96 w-96 rounded-full blur-3xl"
-    >
-    </div>
-  </div>
+      <!-- Section label -->
+      <p class="section-label animate-fade-in mb-2">
+        {t.hero.subtitle}
+      </p>
 
-  <div
-    class="relative mx-auto max-w-6xl px-4 pt-28 pb-20 sm:px-6 lg:px-8 lg:pt-36 lg:pb-32"
-  >
-    <div class="grid items-center gap-12 lg:grid-cols-2">
-      <!-- Content -->
-      <div class="text-center lg:text-start">
-        <p class="text-secondary-600 animate-fade-in mb-4 font-medium">
-          {t.hero.subtitle}
-        </p>
+      <!-- Main heading — accent word rendered in green (driven by translations) -->
+      {(() => {
+        const title: string = (t.hero as any).title || "";
+        const accent: string = (t.hero as any).titleAccent || "";
+        const headingClass =
+          "display-heading animate-slide-up mb-4 text-3xl leading-tight sm:text-4xl lg:text-[2.75rem]";
+        if (accent && title.includes(accent)) {
+          const parts = title.split(accent);
+          return (
+            <h1 class={headingClass}>
+              {parts[0]}
+              <span class="text-secondary-500">{accent}</span>
+              {parts.slice(1).join(accent)}
+            </h1>
+          );
+        }
+        return <h1 class={headingClass}>{title}</h1>;
+      })()}
 
-        <h1
-          class="animate-slide-up mb-6 text-3xl leading-tight font-bold text-slate-900 sm:text-4xl lg:text-5xl"
+      <!-- Divider accent -->
+      <span class="heading-divider"></span>
+
+      <!-- Description -->
+      <p class="mb-7 max-w-md text-sm leading-relaxed text-slate-500">
+        {
+          Array.isArray(t.hero.description)
+            ? t.hero.description[0]
+            : t.hero.description
+        }
+      </p>
+
+      <!-- CTAs -->
+      <!-- CTA aligns to the reading-start side automatically (left in LTR,
+           right in RTL) via default flex-start — no explicit justify needed. -->
+      <div class="mb-10 flex flex-col gap-4 sm:flex-row">
+        <!-- Primary: Book Appointment -->
+        <a
+          href={localizedUrl(lang, "/book")}
+          class="btn-navy gap-2 px-7 py-3.5 text-sm font-semibold"
         >
-          {t.hero.title}
-        </h1>
-
-        <p class="mx-auto mb-8 max-w-xl text-lg text-slate-600 lg:mx-0">
-          {t.hero.description}
-        </p>
-
-        <div
-          class="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start"
-        >
-          <a href={`/${lang}/book`} class="btn-primary px-6 py-3">
-            <svg
-              class="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-              ></path>
-            </svg>
-            {t.hero.cta}
-          </a>
-        </div>
+          <svg
+            class="h-4 w-4 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+            ></path>
+          </svg>
+          {t.hero.cta}
+        </a>
       </div>
+    </div>
 
-      <!-- Hero Image - Doctor Photo -->
-      <div class="relative hidden lg:block">
-        <Image
-          src={doctorImage}
-          alt="Dr. Ahmed Mostafa - Professional Medical Doctor"
-          class="aspect-square w-full rounded-3xl object-cover"
-          widths={[400, 600, 800]}
-          sizes="(max-width: 1024px) 0px, 400px"
-          quality={100}
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
+    <!-- ── IMAGE — order-1 on mobile (above the text), inline-end on desktop.
+         Fills its column flush to every edge (incl. right + bottom). ── -->
+    <div
+      class="relative order-1 min-h-[320px] overflow-hidden sm:min-h-[420px] lg:order-2 lg:min-h-[600px]"
+    >
+      <Image
+        src={heroImage}
+        alt="Dr. Ahmed Mostafa — Consultant Gastroenterologist & Liver Specialist"
+        class="absolute inset-0 h-full w-full object-cover object-center"
+        widths={[600, 900, 1200]}
+        sizes="(max-width: 1024px) 100vw, 50vw"
+        quality={95}
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
   </div>
 </section>

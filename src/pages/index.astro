@@ -1,9 +1,29 @@
 ---
-// Root redirect - sends users to their preferred language
-const defaultLocale = "en";
-const acceptLanguage = Astro.request.headers.get("accept-language") || "";
-const preferArabic = acceptLanguage.toLowerCase().includes("ar");
-const targetLocale = preferArabic ? "ar" : defaultLocale;
+import BaseLayout from "@layout/BaseLayout.astro";
+import HeroSection from "@components/sections/HeroSection.astro";
+import TrustIndicators from "@components/sections/TrustIndicators.astro";
+import WhyChooseUs from "@components/sections/WhyChooseUs.astro";
+import ServicesOverview from "@components/sections/ServicesOverview.astro";
+import Testimonials from "@components/sections/Testimonials.astro";
+import BlogPreview from "@components/sections/BlogPreview.astro";
+import LocationsSection from "@components/sections/LocationsSection.astro";
+import { getTranslations } from "@i18n/index";
 
-return Astro.redirect(`/${targetLocale}`, 302);
+const lang = "ar";
+const t = getTranslations(lang);
+
+const seo = {
+    title: `${t.siteName} | استشاري أمراض الجهاز الهضمي والكبد`,
+    description: t.siteDescription,
+};
 ---
+
+<BaseLayout seo={seo} lang={lang}>
+    <HeroSection lang={lang} />
+    <ServicesOverview lang={lang} />
+    <TrustIndicators lang={lang} />
+    <WhyChooseUs lang={lang} />
+    <Testimonials lang={lang} />
+    <BlogPreview lang={lang} />
+    <LocationsSection lang={lang} />
+</BaseLayout>

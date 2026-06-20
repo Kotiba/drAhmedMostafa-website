@@ -1,161 +1,164 @@
 ---
-export const prerender = true;
 import BaseLayout from "@layout/BaseLayout.astro";
-import type { WithContext, Thing } from "schema-dts";
+import { getTranslations, localizedUrl } from "@i18n/index";
+import { Image } from "astro:assets";
+import doctorImage from "@images/Doctor Ahmed Mostafa.png";
 
-// Data describing the "About" section content
-const aboutData = {
-  title: "DataNova,",
-  description:
-    "founded in 2018, is a leading provider of powerful analytics tools that transform your Excel workspace into a comprehensive analytics powerhouse, making data analysis accessible and actionable for businesses worldwide.",
-  statistics: [
-    {
-      label: "Industry Sectors Served",
-      value: "15+",
-    },
-    {
-      label: "Data Points Processed",
-      value: "Billions",
-    },
-    {
-      label: "Custom Reports Generated",
-      value: "500,000+",
-    },
-  ],
-};
+const lang = "ar";
+const t = getTranslations(lang);
 
-// Data describing the expertise section
-const expertiseData = {
-  title: "Our Expertise:",
-  expertise: [
-    {
-      title: "AI-Powered Insights:",
-      description:
-        "Uncover deep insights and predict trends with advanced AI algorithms for proactive decision-making.",
-    },
-    {
-      title: "Real-Time Data Visualization:",
-      description:
-        "Transform data into interactive visuals, tracking key metrics in real-time for actionable insights.",
-    },
-    {
-      title: "Predictive Analytics Engine:",
-      description:
-        "Leverage machine learning to forecast trends and identify opportunities, staying ahead of the curve.",
-    },
-  ],
-};
-
-// SEO metadata for the page
 const seo = {
-  title: "About DataNova",
-  description: "Learn more about DataNova, the analytics platform that transforms your Excel data with advanced insights and predictive models.",
-};
-
-// Schema.org metadata for SEO
-const schema: WithContext<Thing> = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "inLanguage": "en-US",
-  "@id": Astro.url.href,
-  "url": Astro.url.href,
-  "name": "About DataNova",
-  "description": "Get to know DataNova, the powerful analytics platform for Excel that enables businesses to make data-driven decisions quickly with no coding required.",
-  "isPartOf": {
-    "@type": "WebSite",
-    "url": `${Astro.site}`,
-    "name": "DataNova",
-    "description": "DataNova Analytics Inc. provides advanced analytics for Excel to help businesses unlock actionable insights quickly with no coding required."
-  }
+    title: `${t.about.title} | ${t.siteName}`,
+    description: t.about.biography,
 };
 ---
 
-<BaseLayout seo={seo} schema={schema}>
-  <section class="mx-auto max-w-[85rem] px-4 pb-12 pt-48 sm:px-6 lg:px-8">
-    <div class="max-w-6xl">
-      <div class="mx-auto max-w-2xl lg:mx-0">
-        <h1
-          class="text-balance text-4xl text-slate-800 sm:text-5xl md:text-6xl lg:text-7xl"
-        >
-          {aboutData.title}
-        </h1>
-        <p
-          class="mt-8 text-pretty text-lg font-medium text-slate-700 sm:text-xl/8"
-        >
-          {aboutData.description}
-        </p>
-      </div>
+<BaseLayout seo={seo} lang={lang}>
+    <!-- About Hero -->
+    <section class="gradient-hero section-padding">
+        <div class="mx-auto max-w-5xl">
+            <div class="grid items-center gap-12 lg:grid-cols-2">
+                <!-- Content -->
+                <div>
+                    <p class="text-secondary-600 mb-4 font-medium">
+                        {t.about.subtitle}
+                    </p>
+                    <h1
+                        class="mb-6 text-4xl font-bold text-slate-900 sm:text-5xl"
+                    >
+                        {t.about.title}
+                    </h1>
+                    <p class="mb-6 text-lg text-slate-600">
+                        {t.about.biography}
+                    </p>
+                    <blockquote
+                        class="border-primary-600 border-r-4 pr-4 text-slate-700 italic"
+                    >
+                        "{t.about.philosophy}"
+                    </blockquote>
+                </div>
 
-      {/* Statistics Section */}
-      <div class="mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none">
-        <dl
-          class="mt-16 grid grid-cols-1 gap-8 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {
-            aboutData.statistics.map((stat) => (
-              <div class="flex flex-col-reverse gap-1">
-                <dt class="text-base/7 text-slate-700">{stat.label}</dt>
-                <dd class="text-4xl font-semibold tracking-tight text-slate-800">
-                  {stat.value}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-    </div>
-  </section>
+                <!-- Doctor Photo -->
+                <div class="relative">
+                    <Image
+                        src={doctorImage}
+                        alt="د. أحمد مصطفى - طبيب محترف"
+                        class="aspect-[4/5] w-full rounded-3xl object-cover"
+                        widths={[400, 600, 800]}
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        quality={100}
+                    />
+                </div>
+            </div>
+        </div>
+    </section>
 
-  {/* Expertise Section */}
-  <section class="mx-auto max-w-[85rem] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
-    <div
-      class="group relative isolate overflow-hidden rounded-3xl bg-teal-200 p-5 sm:p-11"
-    >
-      <div
-        class="group pointer-events-none absolute inset-0 -top-[10%] h-[120%] w-full rounded-xl bg-linear-to-r/oklch from-teal-200 to-off-white opacity-0 transition duration-1000 group-hover:opacity-100"
-      >
-      </div>
-      <div class="svgBlock mx-auto max-w-6xl">
-        <h2
-          class="relative text-balance pl-4 text-2xl font-semibold text-slate-800 md:text-3xl md:leading-tight"
-        >
-          {expertiseData.title}
-        </h2>
-        <dl
-          class="relative mt-10 grid max-w-xl grid-cols-1 items-start text-base/7 text-slate-600 sm:max-w-none lg:grid-flow-row-dense lg:auto-rows-fr lg:grid-cols-3"
-        >
-          {
-            expertiseData.expertise.map((item, index) => (
-              <div
-                class={`px-5 py-5 sm:px-10 lg:py-0 ${index === 1 ? "h-full border-y border-dashed border-slate-400 lg:border-x lg:border-y-0" : ""}`}
-              >
-                <dt class="text-balance text-lg font-semibold text-slate-600">
-                  {item.title}
-                </dt>
-                <dd class="mt-2 text-pretty text-slate-500">
-                  {item.description}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-    </div>
-  </section>
+    <!-- Qualifications -->
+    <section class="section-padding bg-white">
+        <div class="mx-auto max-w-4xl">
+            <h2 class="mb-12 text-center text-3xl font-bold text-slate-900">
+                المؤهلات والخبرات
+            </h2>
 
-  <style>
-    .svgBlock::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url(/guilloche.svg);
-      background-repeat: repeat;
-      background-position: right top;
-      background-size: 20px, 20px;
-      opacity: 0.075;
-      background-clip: padding-box;
-      mask-image: linear-gradient(270deg, rgb(0, 0, 0), rgba(0, 0, 0, 0));
-      pointer-events: none;
-    }
-  </style>
+            <div class="space-y-6">
+                <div class="flex gap-4 rounded-xl bg-slate-50 p-6">
+                    <div
+                        class="bg-primary-100 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full"
+                    >
+                        <svg
+                            class="text-primary-600 h-6 w-6"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-slate-900">شهادة الطب</h3>
+                        <p class="text-slate-600">كلية الطب، جامعة القاهرة</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 rounded-xl bg-slate-50 p-6">
+                    <div
+                        class="bg-secondary-100 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full"
+                    >
+                        <svg
+                            class="text-secondary-600 h-6 w-6"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-slate-900">
+                            شهادات معتمدة
+                        </h3>
+                        <p class="text-slate-600">تخصصات معتمدة وتعليم مستمر</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 rounded-xl bg-slate-50 p-6">
+                    <div
+                        class="bg-primary-100 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full"
+                    >
+                        <svg
+                            class="text-primary-600 h-6 w-6"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-slate-900">
+                            خبرة مستشفيات
+                        </h3>
+                        <p class="text-slate-600">
+                            سنوات من الخبرة في المستشفيات الكبرى
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-primary-600 section-padding">
+        <div class="mx-auto max-w-4xl text-center">
+            <h2 class="mb-6 text-3xl font-bold text-white">
+                هل أنت مستعد لحجز استشارة؟
+            </h2>
+            <a
+                href={localizedUrl(lang, "/book")}
+                class="text-primary-600 hover:bg-primary-50 inline-flex items-center gap-2 rounded-lg bg-white px-8 py-4 text-lg font-medium transition-colors"
+            >
+                {t.nav.bookAppointment}
+            </a>
+        </div>
+    </section>
 </BaseLayout>

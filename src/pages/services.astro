@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@layout/BaseLayout.astro";
-import { getTranslations } from "@i18n/index";
+import { getTranslations, localizedUrl } from "@i18n/index";
 
 const lang = "ar";
 const t = getTranslations(lang);
@@ -52,7 +52,7 @@ const services = [
 
 <BaseLayout seo={seo} lang={lang}>
     <section class="gradient-hero section-padding">
-        <div class="mx-auto max-w-6xl">
+        <div class="mx-auto max-w-5xl">
             <div class="mb-16 text-center">
                 <p class="text-secondary-600 mb-4 font-medium">
                     {t.services.subtitle}
@@ -139,13 +139,13 @@ const services = [
             </h2>
             <div class="flex flex-col justify-center gap-4 sm:flex-row">
                 <a
-                    href={`/${lang}/contact`}
+                    href={localizedUrl(lang, "/contact")}
                     class="text-primary-600 hover:bg-primary-50 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-8 py-4 text-lg font-medium transition-colors"
                 >
                     {t.nav.contact}
                 </a>
                 <a
-                    href={`/${lang}/book`}
+                    href={localizedUrl(lang, "/book")}
                     class="btn-secondary px-8 py-4 text-lg"
                 >
                     {t.nav.bookAppointment}
